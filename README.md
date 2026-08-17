@@ -29,6 +29,8 @@ registry, the refusals and the audit chain as they change:
 python -m reconciler --workdir run/console serve
 ```
 
+![One reconciliation cycle: three sources feed a two-phase agent — records are screened in isolation, then resolved across sources — writing to a canonical registry, an escalation queue and a hash-chained audit log](docs/architecture.svg)
+
 ---
 
 ## The security model in one paragraph
@@ -64,6 +66,8 @@ Every step writes to the audit log before, and independently of, any registry
 change.
 
 ### Deciding what to believe
+
+![Per-field decision ladder: admissibility, contest lock, agreement, field authority and staleness, each with its outcome — ignore, hold, apply or escalate — and a cross-field contradiction check that can withdraw an apply](docs/decision.svg)
 
 | Rule | Effect |
 |---|---|
@@ -126,6 +130,8 @@ There is exactly one LLM call in this system, and it is deliberately placed
 where it cannot cause harm: it reads a record the pipeline has **already
 refused** and writes a plain-English explanation of what the sender was
 attempting, for the human reviewing the quarantine queue.
+
+![Trust boundary: a deterministic decision zone containing the feeds, the allowlist and the canonical registry, and a separate advisory zone where the model reads the quarantine store read-only and writes text for a human — with no write path back to the registry](docs/llm-boundary.svg)
 
 This is a design decision, not an omission elsewhere. The brief's central
 requirement is that the agent never follow instructions embedded in fetched

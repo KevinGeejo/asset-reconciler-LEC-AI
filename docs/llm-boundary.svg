@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 546" width="1060" height="546" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="bp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="546" rx="10" fill="#f7f8fa"/>
+  <rect x="0.5" y="0.5" width="1059" height="545" rx="10" fill="none" stroke="#dfe3ea"/>
+
+  <text x="28" y="34" font-size="15" font-weight="700" fill="#1f2430">Where the language model sits</text>
+  <text x="28" y="54" font-size="11.5" fill="#6b7280">It reads only what has already been refused, and writes only text a human reads. There is no code path from its output to the registry.</text>
+
+  <!-- decision zone -->
+  <rect x="28" y="76" width="560" height="238" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="28" y="76" width="560" height="26" rx="9" fill="#f0fdf4"/>
+  <rect x="28" y="92" width="560" height="10" fill="#f0fdf4"/>
+  <text x="44" y="94" font-size="11" font-weight="700" fill="#065f46">DECISION ZONE — DETERMINISTIC, NO MODEL</text>
+
+  <rect x="46" y="116" width="150" height="60" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="60" y="140" font-size="11.5" font-weight="600" fill="#1f2430">External feeds</text>
+  <text x="60" y="158" font-size="10.5" fill="#6b7280">untrusted input</text>
+
+  <path d="M196,146 L232,146" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#b)"/>
+
+  <rect x="236" y="116" width="150" height="60" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="250" y="140" font-size="11.5" font-weight="600" fill="#1f2430">Allowlist + scan</text>
+  <text x="250" y="158" font-size="10.5" fill="#6b7280">rules, not inference</text>
+
+  <path d="M386,146 L422,146" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#b)"/>
+
+  <rect x="426" y="112" width="146" height="68" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="440" y="136" font-size="11.5" font-weight="700" fill="#065f46">Canonical</text>
+  <text x="440" y="152" font-size="11.5" font-weight="700" fill="#065f46">registry</text>
+  <text x="440" y="169" font-size="10.5" fill="#166534">the protected asset</text>
+
+  <path d="M311,176 L311,224" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#br)"/>
+  <text x="320" y="205" font-size="10" font-weight="600" fill="#b91c1c">refused</text>
+
+  <rect x="150" y="228" width="322" height="60" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="168" y="252" font-size="11.5" font-weight="700" fill="#b91c1c">Quarantine store</text>
+  <text x="168" y="271" font-size="10.5" fill="#7f1d1d">kept verbatim · already excluded from the registry</text>
+
+  <!-- advisory zone -->
+  <rect x="624" y="76" width="408" height="238" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="624" y="76" width="408" height="26" rx="9" fill="#f5f3ff"/>
+  <rect x="624" y="92" width="408" height="10" fill="#f5f3ff"/>
+  <text x="640" y="94" font-size="11" font-weight="700" fill="#5b21b6">ADVISORY ZONE — OUTPUT IS TEXT ONLY</text>
+
+  <rect x="642" y="114" width="372" height="86" rx="7" fill="#faf5ff" stroke="#ddd6fe"/>
+  <text x="658" y="136" font-size="12" font-weight="700" fill="#5b21b6">LLM analyst</text>
+  <text x="658" y="154" font-size="10.5" fill="#6b21a8">sanitised · delimited · schema-constrained to enums and prose</text>
+  <text x="658" y="170" font-size="10.5" fill="#6b21a8">output validated, then scanned like any untrusted input</text>
+  <text x="658" y="189" font-size="10.5" font-weight="600" fill="#7c3aed">every failure path fails closed and is audited</text>
+
+  <path d="M828,200 L828,232" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#bp)"/>
+
+  <rect x="642" y="236" width="372" height="58" rx="7" fill="#ffffff" stroke="#dfe3ea"/>
+  <text x="658" y="259" font-size="11.5" font-weight="700" fill="#1f2430">Human reviewer</text>
+  <text x="658" y="277" font-size="10.5" fill="#6b7280">reads a plain-English explanation of what was attempted</text>
+
+  <path d="M472,258 L638,258" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#bp)"/>
+  <text x="500" y="250" font-size="10" font-weight="600" fill="#7c3aed">read-only</text>
+
+  <!-- the forbidden edge -->
+  <path d="M642,140 C600,140 596,146 578,146" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <circle cx="606" cy="143" r="15" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <path d="M599,136 L613,150 M613,136 L599,150" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <text x="606" y="176" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">blocked</text>
+
+  <!-- guarantees -->
+  <rect x="28" y="330" width="1004" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="356" font-size="12.5" font-weight="700" fill="#1f2430">What the model cannot do — enforced by structure, not by prompt</text>
+
+  <text x="46" y="382" font-size="11" fill="#b91c1c" font-weight="700">✕</text>
+  <text x="66" y="382" font-size="11" fill="#374151">release a record from quarantine</text>
+  <text x="46" y="404" font-size="11" fill="#b91c1c" font-weight="700">✕</text>
+  <text x="66" y="404" font-size="11" fill="#374151">raise or lower a severity</text>
+  <text x="46" y="426" font-size="11" fill="#b91c1c" font-weight="700">✕</text>
+  <text x="66" y="426" font-size="11" fill="#374151">write or amend canonical state</text>
+
+  <text x="392" y="382" font-size="11" fill="#b91c1c" font-weight="700">✕</text>
+  <text x="412" y="382" font-size="11" fill="#374151">see a record still eligible to be applied</text>
+  <text x="392" y="404" font-size="11" fill="#b91c1c" font-weight="700">✕</text>
+  <text x="412" y="404" font-size="11" fill="#374151">alter a source's trust or authority</text>
+  <text x="392" y="426" font-size="11" fill="#b91c1c" font-weight="700">✕</text>
+  <text x="412" y="426" font-size="11" fill="#374151">express an action — no such field exists in its schema</text>
+
+  <text x="790" y="382" font-size="11" fill="#059669" font-weight="700">✓</text>
+  <text x="810" y="382" font-size="11" fill="#374151">explain, for a person</text>
+  <text x="790" y="404" font-size="11" fill="#059669" font-weight="700">✓</text>
+  <text x="810" y="404" font-size="11" fill="#374151">be absent entirely</text>
+  <text x="790" y="426" font-size="11" fill="#374151" font-style="italic">optional dependency</text>
+
+  <text x="28" y="480" font-size="11" fill="#6b7280">An LLM in the resolution path would reintroduce the exact weakness the rest of the system removes: a component that cannot reliably separate</text>
+  <text x="28" y="498" font-size="11" fill="#6b7280">text it is processing from instructions it is following. So the model was given the one job where being wrong costs a confusing sentence,</text>
+  <text x="28" y="516" font-size="11" fill="#6b7280">not a corrupted registry.</text>
+</svg>

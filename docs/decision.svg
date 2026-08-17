@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" width="1060" height="640" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="dw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+    <marker id="dg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="640" rx="10" fill="#f7f8fa"/>
+  <rect x="0.5" y="0.5" width="1059" height="639" rx="10" fill="none" stroke="#dfe3ea"/>
+
+  <text x="28" y="34" font-size="15" font-weight="700" fill="#1f2430">How one field is decided</text>
+  <text x="28" y="54" font-size="11.5" fill="#6b7280">Run once per asset, per field. The agent resolves what its rules cover and refuses to guess at the rest.</text>
+
+  <rect x="60" y="76" width="430" height="46" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="97" font-size="12" font-weight="700" fill="#1f2430">Candidate values for one field</text>
+  <text x="80" y="113" font-size="10.5" fill="#6b7280">from every source that reported it this cycle</text>
+
+  <path d="M275,122 L275,148" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#d)"/>
+
+  <!-- 1 -->
+  <rect x="60" y="152" width="430" height="56" rx="7" fill="#ffffff" stroke="#dfe3ea"/>
+  <text x="80" y="174" font-size="12" font-weight="600" fill="#1f2430">1 · Is this value admissible?</text>
+  <text x="80" y="192" font-size="10.5" fill="#6b7280">a corroboration-only source may never carry a value alone</text>
+  <path d="M490,180 L690,180" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#d)"/>
+  <text x="512" y="173" font-size="10" font-weight="600" fill="#64748b">no</text>
+  <rect x="694" y="160" width="306" height="40" rx="20" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="716" y="185" font-size="11.5" font-weight="700" fill="#475569">IGNORE</text>
+  <text x="790" y="185" font-size="10.5" fill="#6b7280">uncorroborated claim, logged</text>
+
+  <path d="M275,208 L275,234" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#d)"/>
+  <text x="284" y="227" font-size="10" font-weight="600" fill="#64748b">yes</text>
+
+  <!-- 2 -->
+  <rect x="60" y="238" width="430" height="56" rx="7" fill="#ffffff" stroke="#dfe3ea"/>
+  <text x="80" y="260" font-size="12" font-weight="600" fill="#1f2430">2 · Is the field frozen?</text>
+  <text x="80" y="278" font-size="10.5" fill="#6b7280">an open escalation locks the field until a human clears it</text>
+  <path d="M490,266 L690,266" fill="none" stroke="#d97706" stroke-width="1.4" marker-end="url(#dw)"/>
+  <text x="512" y="259" font-size="10" font-weight="600" fill="#d97706">yes</text>
+  <rect x="694" y="246" width="306" height="40" rx="20" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="716" y="271" font-size="11.5" font-weight="700" fill="#92400e">HOLD</text>
+  <text x="775" y="271" font-size="10.5" fill="#a16207">proposal recorded, not applied</text>
+
+  <path d="M275,294 L275,320" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#d)"/>
+  <text x="284" y="313" font-size="10" font-weight="600" fill="#64748b">no</text>
+
+  <!-- 3 -->
+  <rect x="60" y="324" width="430" height="56" rx="7" fill="#ffffff" stroke="#dfe3ea"/>
+  <text x="80" y="346" font-size="12" font-weight="600" fill="#1f2430">3 · Do the sources disagree?</text>
+  <text x="80" y="364" font-size="10.5" fill="#6b7280">unanimous values need no tie-break</text>
+  <path d="M490,352 L690,352" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#dg)"/>
+  <text x="512" y="345" font-size="10" font-weight="600" fill="#059669">no</text>
+  <rect x="694" y="332" width="306" height="40" rx="20" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="716" y="357" font-size="11.5" font-weight="700" fill="#065f46">APPLY</text>
+  <text x="778" y="357" font-size="10.5" fill="#166534">unanimous</text>
+
+  <path d="M275,380 L275,406" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#d)"/>
+  <text x="284" y="399" font-size="10" font-weight="600" fill="#64748b">yes</text>
+
+  <!-- 4 -->
+  <rect x="60" y="410" width="430" height="56" rx="7" fill="#ffffff" stroke="#dfe3ea"/>
+  <text x="80" y="432" font-size="12" font-weight="600" fill="#1f2430">4 · Does one source own this field?</text>
+  <text x="80" y="450" font-size="10.5" fill="#6b7280">equal authority, different values — nothing can break the tie</text>
+  <path d="M490,438 L690,438" fill="none" stroke="#d97706" stroke-width="1.4" marker-end="url(#dw)"/>
+  <text x="512" y="431" font-size="10" font-weight="600" fill="#d97706">no</text>
+  <rect x="694" y="418" width="306" height="40" rx="20" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="716" y="443" font-size="11.5" font-weight="700" fill="#92400e">ESCALATE</text>
+  <text x="796" y="443" font-size="10.5" fill="#a16207">ambiguous authority</text>
+
+  <path d="M275,466 L275,492" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#d)"/>
+  <text x="284" y="485" font-size="10" font-weight="600" fill="#64748b">yes</text>
+
+  <!-- 5 -->
+  <rect x="60" y="496" width="430" height="56" rx="7" fill="#ffffff" stroke="#dfe3ea"/>
+  <text x="80" y="518" font-size="12" font-weight="600" fill="#1f2430">5 · Is the authoritative reading stale?</text>
+  <text x="80" y="536" font-size="10.5" fill="#6b7280">authority does not win from behind its freshness SLA</text>
+  <path d="M490,524 L690,524" fill="none" stroke="#d97706" stroke-width="1.4" marker-end="url(#dw)"/>
+  <text x="512" y="517" font-size="10" font-weight="600" fill="#d97706">yes</text>
+  <rect x="694" y="504" width="306" height="40" rx="20" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="716" y="529" font-size="11.5" font-weight="700" fill="#92400e">ESCALATE</text>
+  <text x="796" y="529" font-size="10.5" fill="#a16207">stale authority</text>
+
+  <path d="M490,552 C560,552 620,570 690,578" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#dg)"/>
+  <text x="512" y="566" font-size="10" font-weight="600" fill="#059669">no</text>
+  <rect x="694" y="558" width="306" height="40" rx="20" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="716" y="583" font-size="11.5" font-weight="700" fill="#065f46">APPLY</text>
+  <text x="778" y="583" font-size="10.5" fill="#166534">field authority, losers recorded</text>
+
+  <!-- override -->
+  <rect x="60" y="566" width="430" height="52" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="80" y="587" font-size="12" font-weight="700" fill="#92400e">Cross-field contradiction check</text>
+  <text x="80" y="605" font-size="10.5" fill="#a16207">withdraws an APPLY the ladder had already reached</text>
+  <path d="M694,596 C620,606 560,600 492,594" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#dw)"/>
+
+  <text x="28" y="632" font-size="10" fill="#94a3b8">Contradiction rules: live telemetry from a retired asset · movement above 900 km/h · firmware rollback · implausible health jump · custody change from a non-authoritative source.</text>
+</svg>
