@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset reconciliation console</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Asset reconciliation console</h1>
+    <p class="sub">canonical registry · conflict resolution · quarantine · audit trail</p>
+  </div>
+  <div class="chain" id="chain-badge"><span class="dot"></span><span id="chain-text">checking…</span></div>
+</header>
+
+<section class="controls">
+  <span class="label">Run a cycle:</span>
+  <button class="btn" data-scenario="01_normal">1 · normal sync</button>
+  <button class="btn" data-scenario="02_conflict">2 · conflicting sources</button>
+  <button class="btn danger" data-scenario="03_hostile">3 · hostile payloads</button>
+  <button class="btn ghost" id="btn-reset">reset registry</button>
+  <span id="busy" class="busy" hidden>working…</span>
+</section>
+
+<section id="last-run" class="panel" hidden>
+  <h2>Last cycle</h2>
+  <div class="stats" id="run-stats"></div>
+  <div id="run-detail"></div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="assets">Registry</button>
+  <button class="tab" data-tab="quarantine">Quarantine <span class="count" id="c-quarantine">0</span></button>
+  <button class="tab" data-tab="escalations">Escalations <span class="count" id="c-escalations">0</span></button>
+  <button class="tab" data-tab="audit">Audit trail</button>
+  <button class="tab" data-tab="sources">Sources</button>
+</nav>
+
+<main>
+  <section id="tab-assets" class="tabpanel"></section>
+  <section id="tab-quarantine" class="tabpanel" hidden></section>
+  <section id="tab-escalations" class="tabpanel" hidden></section>
+  <section id="tab-audit" class="tabpanel" hidden></section>
+  <section id="tab-sources" class="tabpanel" hidden></section>
+</main>
+
+<footer>
+  <p>All values shown here are rendered as text, never as markup. Quarantined payloads
+  are passed through the same neutralising filter the terminal output uses, so hostile
+  content cannot execute or reformat this page.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

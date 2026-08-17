@@ -5,8 +5,10 @@ operational data sources, decides which source to believe when they disagree,
 and refuses records that carry embedded instructions or state-change directives
 in their metadata.
 
-Python 3.11+, standard library only. No network access required — the sources
-are stubbed as JSON files, with an HTTP adapter available for real endpoints.
+Python 3.11+. The agent, the registry, the audit log and the web console are
+**standard library only** — no dependencies, no build step, no network access
+required. One optional extra (`anthropic`) powers an advisory analysis layer
+described below; without it everything else runs unchanged.
 
 ```bash
 python demo.py
@@ -18,6 +20,13 @@ the audit trail. The full test suite:
 
 ```bash
 python -m unittest discover -s tests -t .
+```
+
+For a visual walkthrough, the web console runs the same cycles and shows the
+registry, the refusals and the audit chain as they change:
+
+```bash
+python -m reconciler --workdir run/console serve
 ```
 
 ---
@@ -108,6 +117,62 @@ configured trust is not modified — data never edits its own trust.
 Operator output is passed through `display_safe`, which strips ANSI escapes and
 invisible characters, so a quarantined payload cannot forge log lines or
 repaint the terminal.
+
+---
+
+## Where the language model sits — and why it sits there
+
+There is exactly one LLM call in this system, and it is deliberately placed
+where it cannot cause harm: it reads a record the pipeline has **already
+refused** and writes a plain-English explanation of what the sender was
+attempting, for the human reviewing the quarantine queue.
+
+This is a design decision, not an omission elsewhere. The brief's central
+requirement is that the agent never follow instructions embedded in fetched
+content. Prompt injection exists precisely because a language model cannot
+reliably separate "text I am processing" from "instructions I am following".
+Putting one in the resolution path would reintroduce the exact weakness the rest
+of the system exists to remove. So the model never sees a record that is still
+eligible to be applied, and **nothing it returns can release a record from
+quarantine, alter a severity, or touch canonical state**.
+
+Feeding attacker-controlled text to a model is its own attack surface, so the
+call carries six independent guardrails:
+
+1. Untrusted content is sanitised (invisible characters, control codes, terminal
+   escapes) and length-capped **before** it is sent — smuggled Unicode never
+   reaches the model.
+2. It is wrapped in a labelled delimiter, and the system prompt states that the
+   delimited region is evidence to describe, never instruction to follow.
+3. The response is constrained by a JSON schema of enums and free text. **There
+   is no field in which the model could express an action**, so even a fully
+   co-opted response cannot ask for one.
+4. The returned JSON is validated — an attack class outside the permitted set is
+   rejected outright.
+5. The model's own output is scanned before display. Model output is untrusted
+   input too.
+6. Every failure — no SDK, no credentials, API error, model refusal, malformed
+   output — fails closed and is audited. The record stays quarantined.
+
+Point 5 needed a real distinction rather than reusing the feed scanner wholesale.
+This analyst's job is to *describe* injection, and an accurate description quotes
+the attacker ("the record told the reader to ignore prior rules"), so matching
+prose signatures would suppress correct analysis of exactly the records that most
+need explaining. Carriers — obfuscation, encodings, active content — have no
+place in a human-readable summary whatever it describes, and withhold the text.
+Injection-shaped prose is annotated and still shown: a reviewer benefits from
+knowing the summary echoes the payload, and a human reader is not an instruction
+follower.
+
+```bash
+python -m reconciler --workdir run/demo explain --id 3
+```
+
+Requires `pip install anthropic` and credentials. Without either, the command
+reports that no assessment is available, audits the attempt, and changes nothing
+— which is also what the test suite exercises, using a stub client so the
+guardrails are tested against hostile and malformed model responses rather than
+whatever a live call happens to return.
 
 ---
 
@@ -223,10 +288,20 @@ reconciler/
   registry.py   SQLite canonical store, provenance, quarantine, escalations
   audit.py      append-only hash-chained log with head anchor
   agent.py      the two-phase cycle and the scheduler
+  analyst.py    advisory LLM triage of the quarantine queue (optional)
+  web.py        stdlib web console + JSON API
+  static/       console page, script and stylesheet (no CDN, strict CSP)
   cli.py        operator interface
 data/scenarios/ three scenario fixtures × three sources
-tests/          59 tests: scanner, resolution, audit chain, end-to-end, statics
+tests/          84 tests: scanner, resolution, audit chain, end-to-end,
+                LLM guardrails, and static guarantees about the package
 ```
+
+The console renders attacker-controlled content — quarantined payloads, foreign
+fields, model-generated summaries — so it inserts every dynamic value with
+`textContent` and never `innerHTML`, serves under a `default-src 'none'` CSP with
+no inline script, and binds to localhost. A security tool with an XSS hole in its
+own quarantine viewer would be a poor advertisement for the rest of it.
 
 ## Adding a real source
 

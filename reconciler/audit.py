@@ -40,6 +40,8 @@ class Event:
     STATE_APPLIED = "state_applied"
     UPDATE_WITHHELD = "update_withheld"
     SOURCE_TRUST_ADJUSTED = "source_trust_adjusted"
+    ADVISORY_GENERATED = "advisory_generated"
+    ADVISORY_UNAVAILABLE = "advisory_unavailable"
     SYNC_COMPLETED = "sync_completed"
 
 

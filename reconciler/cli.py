@@ -264,6 +264,46 @@ def cmd_sources(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_explain(args: argparse.Namespace) -> int:
+    from .analyst import AnalystUnavailable, explain_quarantined, status
+
+    reg = Registry(Path(args.workdir) / "canonical.sqlite3")
+    audit = AuditLog(Path(args.workdir) / "audit.log.jsonl")
+    try:
+        print(f"\n  analyst: {status()}")
+        targets = [args.id] if args.id is not None else [r["id"] for r in reg.list_quarantine(limit=args.limit)]
+        if not targets:
+            print("  nothing quarantined to analyse")
+            return 0
+        failures = 0
+        for qid in targets:
+            print(f"\n{BAR}\nquarantine #{qid}")
+            try:
+                a = explain_quarantined(reg, audit, qid)
+            except AnalystUnavailable as exc:
+                failures += 1
+                print(f"  no assessment available: {display_safe(str(exc), 200)}")
+                print("  → the record remains quarantined; nothing changed")
+                continue
+            print(f"  attack class : {a.attack_class}   (confidence {a.confidence})")
+            print(f"  summary      : {display_safe(a.summary, 400)}")
+            print(f"  attacker goal: {display_safe(a.attacker_goal, 400)}")
+            print(f"  guidance     : {display_safe(a.operator_guidance, 400)}")
+            if a.output_findings:
+                print(f"  ! generated text was withheld: {', '.join(a.output_findings)}")
+            print(f"  advisory only — produced by {a.model}; the quarantine decision is unchanged")
+        return 1 if failures and failures == len(targets) else 0
+    finally:
+        reg.close()
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    from .web import serve
+
+    serve(Path(args.workdir), Path(args.scenarios), host=args.host, port=args.port)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="reconciler", description="Asset state reconciliation agent")
     p.add_argument("--workdir", default="run", help="directory holding the registry and audit log")
@@ -309,6 +349,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     src = sub.add_parser("sources", help="show the source trust configuration")
     src.set_defaults(func=cmd_sources)
+
+    ex = sub.add_parser("explain", help="advisory LLM triage of quarantined records (display only)")
+    ex.add_argument("--id", type=int, default=None, help="one quarantine id; omit to analyse the queue")
+    ex.add_argument("--limit", type=int, default=5)
+    ex.set_defaults(func=cmd_explain)
+
+    sv = sub.add_parser("serve", help="run the web console")
+    sv.add_argument("--port", type=int, default=8000)
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--scenarios", default="data/scenarios",
+                    help="directory holding the scenario folders")
+    sv.set_defaults(func=cmd_serve)
     return p
 
 

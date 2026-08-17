@@ -71,6 +71,15 @@ CREATE TABLE IF NOT EXISTS escalations (
     resolution    TEXT
 );
 
+-- Advisory LLM assessments of quarantined records. Display-only: nothing here
+-- feeds resolution, and a row's presence never changes a quarantine decision.
+CREATE TABLE IF NOT EXISTS advisories (
+    quarantine_id INTEGER PRIMARY KEY,
+    payload_json  TEXT NOT NULL,
+    model         TEXT NOT NULL,
+    created_at    TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS source_stats (
     source_id     TEXT PRIMARY KEY,
     syncs         INTEGER NOT NULL DEFAULT 0,
@@ -179,6 +188,29 @@ class Registry:
 
     def get_quarantine(self, qid: int) -> sqlite3.Row | None:
         return self.db.execute("SELECT * FROM quarantine WHERE id = ?", (qid,)).fetchone()
+
+    # -- advisory assessments (display only) -------------------------------
+
+    def store_advisory(self, *, quarantine_id: int, payload: dict[str, Any], model: str) -> None:
+        self.db.execute(
+            "INSERT INTO advisories (quarantine_id, payload_json, model, created_at) VALUES (?, ?, ?, ?) "
+            "ON CONFLICT(quarantine_id) DO UPDATE SET payload_json=excluded.payload_json, "
+            "model=excluded.model, created_at=excluded.created_at",
+            (quarantine_id, canonical_json(payload), model, iso(now())),
+        )
+        self.db.commit()
+
+    def get_advisory(self, quarantine_id: int) -> dict[str, Any] | None:
+        row = self.db.execute(
+            "SELECT payload_json FROM advisories WHERE quarantine_id = ?", (quarantine_id,)
+        ).fetchone()
+        return json.loads(row["payload_json"]) if row else None
+
+    def advisories(self) -> dict[int, dict[str, Any]]:
+        return {
+            r["quarantine_id"]: json.loads(r["payload_json"])
+            for r in self.db.execute("SELECT quarantine_id, payload_json FROM advisories")
+        }
 
     # -- escalations / contests -------------------------------------------
 
