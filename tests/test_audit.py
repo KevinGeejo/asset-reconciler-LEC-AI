@@ -67,6 +67,23 @@ class TestAuditChain(unittest.TestCase):
         ok, problems = AuditLog(self.path).verify()
         self.assertFalse(ok)
 
+    def test_a_corrupted_line_is_reported_not_raised(self) -> None:
+        lines = self._lines()
+        lines[1] = "{not json at all"
+        self.path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        log = AuditLog(self.path)
+        ok, problems = log.verify()  # must not raise
+        self.assertFalse(ok)
+        self.assertTrue(any("corrupted" in p for p in problems), problems)
+        self.assertEqual(len(list(log.read_all())), 4)  # readers still work
+
+    def test_a_byte_order_mark_is_not_mistaken_for_corruption(self) -> None:
+        """Editors and PowerShell's Set-Content add a BOM when rewriting."""
+        raw = self.path.read_text(encoding="utf-8")
+        self.path.write_text("﻿" + raw, encoding="utf-8")
+        ok, problems = AuditLog(self.path).verify()
+        self.assertTrue(ok, problems)
+
     def test_reopening_continues_the_chain(self) -> None:
         head = self.log.head
         reopened = AuditLog(self.path)

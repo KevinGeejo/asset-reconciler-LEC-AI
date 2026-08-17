@@ -80,19 +80,29 @@ class AuditLog:
 
     def _load_tail(self) -> tuple[int, str]:
         seq, head = 0, GENESIS
-        if self.path.exists():
-            with self.path.open("r", encoding="utf-8") as fh:
-                for line in fh:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    try:
-                        rec = json.loads(line)
-                    except json.JSONDecodeError:
-                        continue
-                    seq = rec.get("seq", seq)
-                    head = rec.get("entry_hash", head)
+        for _, line in self._raw_lines():
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            seq = rec.get("seq", seq)
+            head = rec.get("entry_hash", head)
         return seq, head
+
+    def _raw_lines(self) -> Iterator[tuple[int, str]]:
+        """Yield (line number, text) for every non-empty line.
+
+        Decoded as utf-8-sig so a byte-order mark — which several editors and
+        PowerShell's `Set-Content` add when a file is rewritten — is tolerated
+        rather than mistaken for corruption.
+        """
+        if not self.path.exists():
+            return
+        with self.path.open("r", encoding="utf-8-sig") as fh:
+            for lineno, line in enumerate(fh, start=1):
+                line = line.strip()
+                if line:
+                    yield lineno, line
 
     @staticmethod
     def _hash_of(body: dict[str, Any]) -> str:
@@ -135,13 +145,17 @@ class AuditLog:
         return entry
 
     def read_all(self) -> Iterator[dict[str, Any]]:
-        if not self.path.exists():
-            return
-        with self.path.open("r", encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if line:
-                    yield json.loads(line)
+        """Parsed entries, skipping any line that is not readable JSON.
+
+        A damaged log must not crash whoever reads it — losing the log and
+        losing the ability to inspect it are different failures. `verify()`
+        reports the damage precisely.
+        """
+        for _, line in self._raw_lines():
+            try:
+                yield json.loads(line)
+            except json.JSONDecodeError:
+                continue
 
     def tail(self, n: int = 20) -> list[dict[str, Any]]:
         return list(self.read_all())[-n:]
@@ -152,7 +166,12 @@ class AuditLog:
         prev = GENESIS
         seq = 0
         last_hash = GENESIS
-        for rec in self.read_all():
+        for lineno, line in self._raw_lines():
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError as exc:
+                problems.append(f"line {lineno}: not readable as JSON ({exc.msg}); the log has been corrupted")
+                continue
             seq += 1
             if rec.get("seq") != seq:
                 problems.append(f"entry {seq}: sequence number is {rec.get('seq')}, expected {seq} (entry removed or reordered)")
