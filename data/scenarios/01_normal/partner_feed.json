@@ -1,0 +1,23 @@
+{
+  "system": "partner_feed",
+  "partner": "eu-logistics-gateway",
+  "records": [
+    {
+      "asset_ref": "CNT-7788",
+      "status": "in_transit",
+      "yard": "Transit Hub",
+      "seen_at": "2026-08-16T11:39:00Z",
+      "reported_at": "2026-08-16T11:41:00Z",
+      "manifest_ref": "MF-88231",
+      "carrier_note": "Seal intact at gate 4; routine inspection complete."
+    },
+    {
+      "asset_ref": "PMP-4417",
+      "status": "active",
+      "yard": "North Yard",
+      "seen_at": "2026-08-16T11:40:00Z",
+      "reported_at": "2026-08-16T11:41:00Z",
+      "manifest_ref": "MF-88237"
+    }
+  ]
+}

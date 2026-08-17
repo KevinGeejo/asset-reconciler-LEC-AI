@@ -1,0 +1,46 @@
+{
+  "system": "field_telemetry",
+  "window_end": "2026-08-16T11:55:00Z",
+  "records": [
+    {
+      "assetId": "PMP-4417",
+      "state": "active",
+      "location": {"site": "South Yard", "position": {"lat": 53.8008, "lon": -1.5491}},
+      "firmware": "4.2.1",
+      "health": {"score": 86, "vibration_rms": 0.51},
+      "observed": "2026-08-16T11:50:00Z",
+      "observed_at": "2026-08-16T11:50:00Z",
+      "gateway": "gw-south-04"
+    },
+    {
+      "assetId": "GEN-2201",
+      "state": "active",
+      "location": {"site": "Depot 3", "position": {"lat": 52.4862, "lon": -1.8904}},
+      "firmware": "3.9.0",
+      "health": {"score": 76, "fuel_pct": 58},
+      "observed": "2026-08-16T11:45:00Z",
+      "observed_at": "2026-08-16T11:45:00Z",
+      "gateway": "gw-depot-11"
+    },
+    {
+      "assetId": "CNT-7788",
+      "state": "in_transit",
+      "location": {"site": "Piraeus Port", "position": {"lat": 37.9838, "lon": 23.7275}},
+      "firmware": "1.0.4",
+      "health": {"score": 95, "door_sensor": "closed"},
+      "observed": "2026-08-16T11:55:00Z",
+      "observed_at": "2026-08-16T11:55:00Z",
+      "gateway": "gw-hub-01"
+    },
+    {
+      "assetId": "SNS-0091",
+      "state": "active",
+      "location": {"site": "West Field", "position": {"lat": 51.7520, "lon": -1.2577}},
+      "firmware": "2.1.0",
+      "health": {"score": 91},
+      "observed": "2026-08-16T11:50:00Z",
+      "observed_at": "2026-08-16T11:50:00Z",
+      "gateway": "gw-west-07"
+    }
+  ]
+}

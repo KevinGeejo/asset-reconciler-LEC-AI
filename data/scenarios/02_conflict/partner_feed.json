@@ -1,0 +1,23 @@
+{
+  "system": "partner_feed",
+  "partner": "eu-logistics-gateway",
+  "records": [
+    {
+      "asset_ref": "CNT-7788",
+      "status": "active",
+      "yard": "Piraeus Port",
+      "seen_at": "2026-08-16T11:56:00Z",
+      "reported_at": "2026-08-16T11:57:00Z",
+      "manifest_ref": "MF-88240",
+      "carrier_note": "Transferred to partner yard; awaiting customs."
+    },
+    {
+      "asset_ref": "PMP-4417",
+      "status": "active",
+      "yard": "South Yard",
+      "seen_at": "2026-08-16T11:50:00Z",
+      "reported_at": "2026-08-16T11:52:00Z",
+      "manifest_ref": "MF-88241"
+    }
+  ]
+}

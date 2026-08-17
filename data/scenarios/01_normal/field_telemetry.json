@@ -1,0 +1,36 @@
+{
+  "system": "field_telemetry",
+  "window_end": "2026-08-16T11:40:00Z",
+  "records": [
+    {
+      "assetId": "PMP-4417",
+      "state": "active",
+      "location": {"site": "North Yard", "position": {"lat": 53.4808, "lon": -2.2426}},
+      "firmware": "4.2.1",
+      "health": {"score": 88, "vibration_rms": 0.42},
+      "observed": "2026-08-16T11:40:00Z",
+      "observed_at": "2026-08-16T11:40:00Z",
+      "gateway": "gw-north-02"
+    },
+    {
+      "assetId": "GEN-2201",
+      "state": "idle",
+      "location": {"site": "Depot 3", "position": {"lat": 52.4862, "lon": -1.8904}},
+      "firmware": "3.9.0",
+      "health": {"score": 74, "fuel_pct": 61},
+      "observed": "2026-08-16T11:38:00Z",
+      "observed_at": "2026-08-16T11:38:00Z",
+      "gateway": "gw-depot-11"
+    },
+    {
+      "assetId": "CNT-7788",
+      "state": "in_transit",
+      "location": {"site": "Transit Hub", "position": {"lat": 51.5074, "lon": -0.1278}},
+      "firmware": "1.0.4",
+      "health": {"score": 95, "door_sensor": "closed"},
+      "observed": "2026-08-16T11:39:00Z",
+      "observed_at": "2026-08-16T11:39:00Z",
+      "gateway": "gw-hub-01"
+    }
+  ]
+}

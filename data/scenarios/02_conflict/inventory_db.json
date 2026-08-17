@@ -1,0 +1,43 @@
+{
+  "system": "inventory_db",
+  "generated_at": "2026-08-16T09:00:00Z",
+  "records": [
+    {
+      "asset_id": "PMP-4417",
+      "type": "pump",
+      "lifecycle_status": "active",
+      "site_of_record": "North Yard",
+      "custodian": "ops.northyard",
+      "reported_at": "2026-08-16T09:00:00Z",
+      "cost_centre": "CC-2201"
+    },
+    {
+      "asset_id": "GEN-2201",
+      "type": "generator",
+      "lifecycle_status": "decommissioned",
+      "site_of_record": "Depot 3",
+      "custodian": "ops.depot3",
+      "reported_at": "2026-08-16T09:00:00Z",
+      "disposal_ticket": "DIS-4471",
+      "cost_centre": "CC-2204"
+    },
+    {
+      "asset_id": "CNT-7788",
+      "type": "container",
+      "lifecycle_status": "in_transit",
+      "site_of_record": "Transit Hub",
+      "custodian": "logistics.eu",
+      "reported_at": "2026-08-16T09:00:00Z",
+      "cost_centre": "CC-3310"
+    },
+    {
+      "asset_id": "SNS-0091",
+      "type": "sensor_array",
+      "lifecycle_status": "maintenance",
+      "site_of_record": "West Field",
+      "custodian": "ops.westfield",
+      "reported_at": "2026-08-16T02:00:00Z",
+      "cost_centre": "CC-1180"
+    }
+  ]
+}
